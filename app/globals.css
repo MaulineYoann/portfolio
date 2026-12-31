@@ -1,34 +1,57 @@
-/* Hallmark stamp: dark editorial blue, custom direction for Yoann. Critique: personal, not generic SaaS. */
+/* Hallmark stamp: dark editorial blue, custom direction for Yoann. Critique: vivant, personnel, pas landing SaaS generique. */
 @import "tailwindcss";
-
 :root {
-  --bg: #070b14;
-  --bg-soft: #0b1220;
-  --surface: #0e1729;
-  --line: #22314d;
+  --bg: #050914;
+  --bg-soft: #0a1122;
+  --surface: #0e1830;
+  --surface-2: #12203f;
+  --line: #26385e;
+  --line-soft: rgb(96 140 220 / 0.22);
   --text: #f4f7fb;
-  --muted: #a9b7cc;
+  --muted: #a8adb8;
   --blue: #2563eb;
   --blue-hover: #1d4ed8;
   --blue-soft: #93c5fd;
   --cyan: #38bdf8;
   --on-blue: #f4f7fb;
-  --glow: var(--glow);
-  --geo-line: var(--geo-line);
-  --card-line: var(--card-line);
+  --glow: rgb(37 99 235 / 0.42);
+  --glow-cyan: rgb(56 189 248 / 0.28);
+  --geo-line: rgb(125 178 255 / 0.36);
+  --card-line: rgb(125 178 255 / 0.68);
   --font-sans: ui-sans-system, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
-}
 
+  --c0: rgb(255 255 255 / 0.07);
+  --c1: rgb(165 243 252 / 0.85);
+  --c2: rgb(255 255 255 / 0.28);
+  --c3: rgb(56 189 248 / 0.26);
+  --c4: rgb(255 255 255 / 0.3);
+  --c5: rgb(147 197 253 / 0.9);
+  --c6: rgb(37 99 235 / 0.13);
+  --c7: rgb(37 99 235 / 0.52);
+  --c8: rgb(37 99 235 / 0.24);
+  --c9: rgb(37 99 235 / 0.42);
+  --c10: rgb(10 17 34 / 0.74);
+  --c11: rgb(14 24 48 / 0.55);
+  --c12: rgb(37 99 235 / 0.3);
+  --c13: rgb(24 40 74 / 0.72);
+  --c14: rgb(2 8 28 / 0.58);
+  --c15: rgb(0 0 0 / 0.34);
+  --c16: #2f6df0;
+  --c17: #08080a;
+  --c18: #1e40af;
+  --c19: #0c0c0f;
+}
 html,
 body {
   overflow-x: clip;
-  background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
   scroll-behavior: smooth;
+  background:
+    radial-gradient(ellipse 55% 30% at 50% -8%, var(--c6), transparent 62%),
+    linear-gradient(180deg, var(--c19) 0%, var(--bg) 40%, var(--c17) 100%);
 }
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -40,105 +63,237 @@ body {
     transition: none !important;
   }
 }
-
 :focus-visible {
   outline: 3px solid var(--cyan);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
-
 ::selection {
   background: var(--blue);
   color: var(--on-blue);
 }
-
-.hero-glow {
-  background: radial-gradient(
-    ellipse 70% 45% at 50% -5%,
-    var(--glow),
-    transparent 65%
+.grid-bg {
+  background-image:
+    linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(
+    ellipse 75% 62% at 50% 42%,
+    black 28%,
+    transparent 78%
   );
 }
-
-.geo {
+.hero-glow {
+  background:
+    radial-gradient(ellipse 68% 46% at 50% -6%, var(--glow), transparent 64%),
+    radial-gradient(circle 340px at 82% 24%, var(--glow-cyan), transparent 68%),
+    radial-gradient(circle 280px at 12% 78%, var(--c12), transparent 68%);
+}
+.orb {
   position: absolute;
-  border: 1px solid var(--geo-line);
+  border-radius: 9999px;
   pointer-events: none;
 }
-
+.orb-blue {
+  background: radial-gradient(
+    circle at 35% 35%,
+    var(--c5),
+    var(--c12) 58%,
+    transparent 72%
+  );
+}
+.orb-cyan {
+  background: radial-gradient(
+    circle at 35% 35%,
+    var(--c1),
+    var(--c3) 58%,
+    transparent 72%
+  );
+}
+.geo {
+  position: absolute;
+  border: 1.5px solid var(--geo-line);
+  pointer-events: none;
+}
 .geo-circle {
   border-radius: 9999px;
 }
-
+.geo-dashed {
+  border-style: dashed;
+}
+.diag {
+  position: absolute;
+  height: 1.5px;
+  pointer-events: none;
+  opacity: 0.8;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+}
+.dots {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image: radial-gradient(
+    circle,
+    var(--blue-soft) 1.6px,
+    transparent 1.7px
+  );
+  background-size: 18px 18px;
+}
+@keyframes floaty {
+  from {
+    transform: translateY(0) rotate(0);
+  }
+  to {
+    transform: translateY(-16px) rotate(4deg);
+  }
+}
+.floaty {
+  animation: floaty 7s ease-in-out infinite alternate;
+}
+.floaty-slow {
+  animation: floaty 11s ease-in-out infinite alternate-reverse;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.rise-1 {
+  animation-delay: 0.08s;
+}
+.rise-2 {
+  animation-delay: 0.16s;
+}
+.rise-3 {
+  animation-delay: 0.24s;
+}
 .quote {
   font-family: var(--font-serif);
 }
-
-.card {
-  transition:
-    transform 0.25s ease,
-    border-color 0.25s ease;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  border-color: var(--card-line);
-}
-
 .section-title {
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: 650;
   letter-spacing: -0.025em;
 }
-
 @media (min-width: 640px) {
   .section-title {
     font-size: 1.875rem;
   }
 }
-
 .section-intro {
   margin-top: 0.75rem;
   max-width: 36rem;
   line-height: 1.75;
   color: var(--muted);
 }
-
+.title-rule {
+  width: 3rem;
+  height: 3px;
+  border-radius: 999px;
+  margin-top: 0.85rem;
+  background: linear-gradient(90deg, var(--cyan), var(--blue), transparent);
+}
 .btn-primary,
 .btn-secondary {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
   border-radius: 9999px;
   padding: 0.875rem 1.75rem;
-  font-weight: 500;
+  font-weight: 600;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
-
 .btn-primary {
   background: var(--blue);
   color: var(--on-blue);
+  box-shadow:
+    0 12px 34px var(--c9),
+    inset 0 1px 0 var(--c2);
 }
-
 .btn-primary:hover {
-  background: var(--blue-hover);
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 42px var(--c7),
+    inset 0 1px 0 var(--c4);
 }
-
 .btn-secondary {
   border: 1px solid var(--line);
+  background: var(--c11);
+  backdrop-filter: blur(8px);
 }
-
 .btn-secondary:hover {
   border-color: var(--blue-soft);
+  transform: translateY(-2px);
 }
-
+.btn-primary:active,
+.btn-secondary:active {
+  transform: translateY(1px);
+}
+.glass {
+  background: linear-gradient(160deg, var(--c13), var(--c10));
+  border: 1px solid var(--line-soft);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 18px 50px var(--c15),
+    inset 0 1px 0 var(--c0);
+}
+.card {
+  position: relative;
+  transition:
+    transform 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  z-index: 2;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  opacity: 0.8;
+}
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--card-line);
+  box-shadow:
+    0 26px 64px var(--c14),
+    0 14px 44px var(--c8);
+}
+.card img {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card:hover img {
+  transform: scale(1.035);
+}
+.skill-chip {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.skill-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--card-line);
+  background: var(--surface-2);
+}
 details > summary {
   cursor: pointer;
   list-style: none;
 }
-
 details > summary::-webkit-details-marker {
   display: none;
-}
-
-.btn-primary:active,
-.btn-secondary:active {
-  transform: translateY(1px);
 }
