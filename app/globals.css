@@ -1,0 +1,144 @@
+/* Hallmark stamp: dark editorial blue, custom direction for Yoann. Critique: personal, not generic SaaS. */
+@import "tailwindcss";
+
+:root {
+  --bg: #070b14;
+  --bg-soft: #0b1220;
+  --surface: #0e1729;
+  --line: #22314d;
+  --text: #f4f7fb;
+  --muted: #a9b7cc;
+  --blue: #2563eb;
+  --blue-hover: #1d4ed8;
+  --blue-soft: #93c5fd;
+  --cyan: #38bdf8;
+  --on-blue: #f4f7fb;
+  --glow: var(--glow);
+  --geo-line: var(--geo-line);
+  --card-line: var(--card-line);
+  --font-sans: ui-sans-system, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+html,
+body {
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--blue);
+  color: var(--on-blue);
+}
+
+.hero-glow {
+  background: radial-gradient(
+    ellipse 70% 45% at 50% -5%,
+    var(--glow),
+    transparent 65%
+  );
+}
+
+.geo {
+  position: absolute;
+  border: 1px solid var(--geo-line);
+  pointer-events: none;
+}
+
+.geo-circle {
+  border-radius: 9999px;
+}
+
+.quote {
+  font-family: var(--font-serif);
+}
+
+.card {
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--card-line);
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+@media (min-width: 640px) {
+  .section-title {
+    font-size: 1.875rem;
+  }
+}
+
+.section-intro {
+  margin-top: 0.75rem;
+  max-width: 36rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-block;
+  border-radius: 9999px;
+  padding: 0.875rem 1.75rem;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: var(--on-blue);
+}
+
+.btn-primary:hover {
+  background: var(--blue-hover);
+}
+
+.btn-secondary {
+  border: 1px solid var(--line);
+}
+
+.btn-secondary:hover {
+  border-color: var(--blue-soft);
+}
+
+details > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+  transform: translateY(1px);
+}
